@@ -1,10 +1,8 @@
 const STORAGE_KEY = "ashwathi_bday_gallery_v1";
 
 const photoInput = document.getElementById("photo-input");
-const celebrateBtn = document.getElementById("celebrate-btn");
 const clearBtn = document.getElementById("clear-btn");
 const confettiLayer = document.getElementById("confetti-layer");
-const flowerToggleBtn = document.getElementById("flower-toggle-btn");
 
 const lightbox = document.getElementById("lightbox");
 const lightboxImg = document.getElementById("lightbox-img");
@@ -189,78 +187,39 @@ document.addEventListener("keydown", (e) => {
 // Continuous flower shower in a gentle timed series
 const flowerSymbols = ["🌸", "🌷", "🌺", "💮", "❀", "✿", "🩷", "💗"];
 let flowerIndex = 0;
-let flowerTimer = null;
-let flowersRunning = true;
 
-function spawnFlower(symbol, options = {}) {
+function spawnFlower(symbol, delay = 0) {
   const el = document.createElement("span");
   el.className = "confetti-piece";
   el.textContent = symbol;
 
-  const size = options.size ?? 15 + Math.random() * 14;
-  const duration = options.duration ?? 6 + Math.random() * 4.5;
+  const size = 15 + Math.random() * 14;
+  const duration = 6 + Math.random() * 4.5;
   const sway = (Math.random() > 0.5 ? 1 : -1) * (20 + Math.random() * 45);
 
   el.style.left = `${Math.random() * 100}vw`;
   el.style.fontSize = `${size}px`;
   el.style.setProperty("--sway", `${sway}px`);
   el.style.animationDuration = `${duration}s`;
-  el.style.animationDelay = `${options.delay ?? 0}s`;
+  el.style.animationDelay = `${delay}s`;
 
   confettiLayer.appendChild(el);
   el.addEventListener("animationend", () => el.remove());
 }
 
 function startFlowerSeries() {
-  if (flowerTimer) return;
-  flowersRunning = true;
-  if (flowerToggleBtn) flowerToggleBtn.textContent = "Pause Flowers";
-
   // Initial staggered series so flowers appear right away
   for (let i = 0; i < 6; i++) {
-    spawnFlower(flowerSymbols[flowerIndex % flowerSymbols.length], {
-      delay: i * 0.45,
-    });
+    spawnFlower(flowerSymbols[flowerIndex % flowerSymbols.length], i * 0.45);
     flowerIndex++;
   }
 
   // Keep dropping one flower in a steady series every 700ms
-  flowerTimer = setInterval(() => {
+  setInterval(() => {
     if (document.hidden) return;
     spawnFlower(flowerSymbols[flowerIndex % flowerSymbols.length]);
     flowerIndex++;
   }, 700);
-}
-
-function stopFlowerSeries() {
-  flowersRunning = false;
-  if (flowerTimer) {
-    clearInterval(flowerTimer);
-    flowerTimer = null;
-  }
-  if (flowerToggleBtn) flowerToggleBtn.textContent = "Play Flowers";
-}
-
-function tossConfetti(count = 24) {
-  for (let i = 0; i < count; i++) {
-    spawnFlower(flowerSymbols[i % flowerSymbols.length], {
-      duration: 3 + Math.random() * 2.2,
-      delay: i * 0.06,
-      size: 16 + Math.random() * 14,
-    });
-  }
-}
-
-celebrateBtn.addEventListener("click", () => tossConfetti(28));
-
-if (flowerToggleBtn) {
-  flowerToggleBtn.addEventListener("click", () => {
-    if (flowersRunning) {
-      stopFlowerSeries();
-    } else {
-      startFlowerSeries();
-    }
-  });
 }
 
 // Reset button
