@@ -2,197 +2,249 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Happy Birthday, Ashwathi! ♡</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Subtle animated dreamy background glow -->
-  <div class="bg-hearts-glow" aria-hidden="true">
-    <span class="glow glow-1"></span>
-    <span class="glow glow-2"></span>
-    <span class="glow glow-3"></span>
+  <!-- Animated dreamy pink & white background -->
+  <div class="bg-animated" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <span class="orb orb-4"></span>
+    <div class="bg-pattern"></div>
   </div>
 
-  <!-- Continuous falling flowers & rising hearts layer -->
+  <!-- Continuous falling flowers, rising hearts & tap sparkles -->
   <div id="confetti-layer" aria-hidden="true"></div>
 
-  <!-- Hero Section -->
-  <header class="hero">
-    <div class="hero-card">
-      <p class="eyebrow">✦ a little birthday corner ✦</p>
-      <h1>Happy Birthday,<br /><span>Ashwathi</span> <span class="heartbeat">♡</span></h1>
-      <p class="subtitle">
-        A soft pink space to hang our favorite moments together.
-        Click any frame to hang a photo, or double-click a caption to write your own note.
-      </p>
-      <div class="hero-actions">
-        <a href="#clothesline" class="btn-secondary">
-          ↓ See Photo Wall
-        </a>
-      </div>
-    </div>
-  </header>
+  <!-- Top Progress Bar (Story-style) -->
+  <div class="top-progress" aria-hidden="true">
+    <span class="seg active" data-go="0"></span>
+    <span class="seg" data-go="1"></span>
+    <span class="seg" data-go="2"></span>
+    <span class="seg" data-go="3"></span>
+    <span class="seg" data-go="4"></span>
+  </div>
 
-  <main>
-    <!-- Section 1: Hanging Polaroid Clothesline -->
-    <section id="clothesline" class="section">
-      <div class="section-heading">
-        <h2>Hanging Memories</h2>
-        <p>Pinned on the string just for you</p>
-      </div>
-
-      <div class="string-line-wrap">
-        <svg class="string-svg" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0,18 Q300,62 600,24 T1200,18" fill="none" stroke="#d8a2b2" stroke-width="3" stroke-dasharray="2 0" />
-        </svg>
-
-        <div class="clothesline-grid">
-          <figure class="hanging-frame tilt-left" data-slot="line-1">
-            <span class="clip" aria-hidden="true"></span>
-            <div class="photo-slot" role="button" tabindex="0" aria-label="Add or replace photo 1">
-              <img alt="Memory 1" hidden />
-              <div class="placeholder">
-                <span class="icon">📷</span>
-                <span>Click to hang photo</span>
-              </div>
-              <button class="replace-btn" type="button" title="Change photo">✎</button>
-            </div>
-            <figcaption class="caption" contenteditable="true" spellcheck="false">My favorite smile ♡</figcaption>
-          </figure>
-
-          <figure class="hanging-frame tilt-right drop-low" data-slot="line-2">
-            <span class="clip" aria-hidden="true"></span>
-            <div class="photo-slot" role="button" tabindex="0" aria-label="Add or replace photo 2">
-              <img alt="Memory 2" hidden />
-              <div class="placeholder">
-                <span class="icon">🌸</span>
-                <span>Click to hang photo</span>
-              </div>
-              <button class="replace-btn" type="button" title="Change photo">✎</button>
-            </div>
-            <figcaption class="caption" contenteditable="true" spellcheck="false">Best day ever</figcaption>
-          </figure>
-
-          <figure class="hanging-frame tilt-slight-left" data-slot="line-3">
-            <span class="clip" aria-hidden="true"></span>
-            <div class="photo-slot" role="button" tabindex="0" aria-label="Add or replace photo 3">
-              <img alt="Memory 3" hidden />
-              <div class="placeholder">
-                <span class="icon">🎀</span>
-                <span>Click to hang photo</span>
-              </div>
-              <button class="replace-btn" type="button" title="Change photo">✎</button>
-            </div>
-            <figcaption class="caption" contenteditable="true" spellcheck="false">Sweetest laugh</figcaption>
-          </figure>
-
-          <figure class="hanging-frame tilt-right-sm drop-mid" data-slot="line-4">
-            <span class="clip" aria-hidden="true"></span>
-            <div class="photo-slot" role="button" tabindex="0" aria-label="Add or replace photo 4">
-              <img alt="Memory 4" hidden />
-              <div class="placeholder">
-                <span class="icon">💗</span>
-                <span>Click to hang photo</span>
-              </div>
-              <button class="replace-btn" type="button" title="Change photo">✎</button>
-            </div>
-            <figcaption class="caption" contenteditable="true" spellcheck="false">Us, always</figcaption>
-          </figure>
+  <!-- Page-by-Page Deck -->
+  <main class="deck" id="deck">
+    <!-- PAGE 1: Cover -->
+    <section class="page active" data-page="0" aria-label="Birthday Cover">
+      <div class="page-inner">
+        <div class="hero-card pop-in">
+          <div class="hero-badge" aria-hidden="true">🎀</div>
+          <p class="eyebrow">✦ a little birthday corner ✦</p>
+          <h1>Happy Birthday,<br /><span>Ashwathi</span> <span class="heartbeat">♡</span></h1>
+          <p class="subtitle">
+            Made with love, soft petals, and cute spaces to hang our favorite pictures.
+            Swipe or tap next to turn the page.
+          </p>
+          <button class="btn-primary next-trigger" type="button">
+            Open Your Card <span class="arrow">→</span>
+          </button>
+          <p class="swipe-hint">← swipe to explore →</p>
         </div>
       </div>
     </section>
 
-    <!-- Section 2: Taped Scrapbook Wall -->
-    <section id="scrapbook" class="section">
-      <div class="section-heading">
-        <h2>Little Scrapbook Wall</h2>
-        <p>Taped up with pink washi tape & lots of love</p>
-      </div>
+    <!-- PAGE 2: Hanging Memories (2x2 Clothesline for mobile) -->
+    <section class="page" data-page="1" aria-label="Hanging Memories">
+      <div class="page-inner">
+        <div class="section-heading">
+          <h2>Hanging Memories</h2>
+          <p>Tap any frame to hang a photo ♡</p>
+        </div>
 
-      <div class="scrapbook-board">
-        <figure class="taped-frame tilt-slight-left" data-slot="wall-1">
-          <span class="tape tape-top-left" aria-hidden="true"></span>
-          <span class="tape tape-top-right" aria-hidden="true"></span>
-          <div class="photo-slot portrait" role="button" tabindex="0" aria-label="Add or replace scrapbook photo 1">
-            <img alt="Scrapbook memory 1" hidden />
-            <div class="placeholder">
-              <span class="icon">🌷</span>
-              <span>Hang a photo</span>
-            </div>
-            <button class="replace-btn" type="button" title="Change photo">✎</button>
-          </div>
-          <figcaption class="caption" contenteditable="true" spellcheck="false">A moment I keep replaying</figcaption>
-        </figure>
+        <div class="clothesline-mobile">
+          <div class="string-row">
+            <svg class="string-svg" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0,10 Q300,36 600,10" fill="none" stroke="#e49eb4" stroke-width="2.5" />
+            </svg>
+            <div class="pair-grid">
+              <figure class="hanging-frame" data-slot="line-1">
+                <span class="clip" aria-hidden="true"></span>
+                <div class="photo-slot" role="button" tabindex="0" aria-label="Add or replace photo 1">
+                  <img alt="Memory 1" hidden />
+                  <div class="placeholder">
+                    <span class="icon">📷</span>
+                    <span>Hang photo</span>
+                  </div>
+                  <button class="replace-btn" type="button" title="Change photo">✎</button>
+                </div>
+                <figcaption class="caption" contenteditable="true" spellcheck="false">My favorite smile ♡</figcaption>
+              </figure>
 
-        <figure class="taped-frame featured tilt-slight-right" data-slot="wall-2">
-          <span class="bow" aria-hidden="true">🎀</span>
-          <div class="photo-slot square" role="button" tabindex="0" aria-label="Add or replace featured photo">
-            <img alt="Featured memory" hidden />
-            <div class="placeholder">
-              <span class="icon">💖</span>
-              <span>Hang your favorite photo</span>
+              <figure class="hanging-frame" data-slot="line-2">
+                <span class="clip" aria-hidden="true"></span>
+                <div class="photo-slot" role="button" tabindex="0" aria-label="Add or replace photo 2">
+                  <img alt="Memory 2" hidden />
+                  <div class="placeholder">
+                    <span class="icon">🌸</span>
+                    <span>Hang photo</span>
+                  </div>
+                  <button class="replace-btn" type="button" title="Change photo">✎</button>
+                </div>
+                <figcaption class="caption" contenteditable="true" spellcheck="false">Best day ever</figcaption>
+              </figure>
             </div>
-            <button class="replace-btn" type="button" title="Change photo">✎</button>
           </div>
-          <figcaption class="caption" contenteditable="true" spellcheck="false">Happy Birthday to my favorite person</figcaption>
-        </figure>
 
-        <figure class="taped-frame tilt-left-sm" data-slot="wall-3">
-          <span class="tape tape-center" aria-hidden="true"></span>
-          <div class="photo-slot portrait" role="button" tabindex="0" aria-label="Add or replace scrapbook photo 3">
-            <img alt="Scrapbook memory 3" hidden />
-            <div class="placeholder">
-              <span class="icon">🍓</span>
-              <span>Hang a photo</span>
+          <div class="string-row">
+            <svg class="string-svg" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0,10 Q300,36 600,10" fill="none" stroke="#e49eb4" stroke-width="2.5" />
+            </svg>
+            <div class="pair-grid">
+              <figure class="hanging-frame" data-slot="line-3">
+                <span class="clip" aria-hidden="true"></span>
+                <div class="photo-slot" role="button" tabindex="0" aria-label="Add or replace photo 3">
+                  <img alt="Memory 3" hidden />
+                  <div class="placeholder">
+                    <span class="icon">🎀</span>
+                    <span>Hang photo</span>
+                  </div>
+                  <button class="replace-btn" type="button" title="Change photo">✎</button>
+                </div>
+                <figcaption class="caption" contenteditable="true" spellcheck="false">Sweetest laugh</figcaption>
+              </figure>
+
+              <figure class="hanging-frame" data-slot="line-4">
+                <span class="clip" aria-hidden="true"></span>
+                <div class="photo-slot" role="button" tabindex="0" aria-label="Add or replace photo 4">
+                  <img alt="Memory 4" hidden />
+                  <div class="placeholder">
+                    <span class="icon">💗</span>
+                    <span>Hang photo</span>
+                  </div>
+                  <button class="replace-btn" type="button" title="Change photo">✎</button>
+                </div>
+                <figcaption class="caption" contenteditable="true" spellcheck="false">Us, always</figcaption>
+              </figure>
             </div>
-            <button class="replace-btn" type="button" title="Change photo">✎</button>
           </div>
-          <figcaption class="caption" contenteditable="true" spellcheck="false">Pure happiness</figcaption>
-        </figure>
+        </div>
       </div>
     </section>
 
-    <!-- Section 3: Birthday Note -->
-    <section id="note" class="section">
-      <div class="note-card">
-        <span class="note-pin" aria-hidden="true">♥</span>
-        <h2>A Note For You</h2>
-        <p class="note-body" contenteditable="true" spellcheck="false">
-          Happy Birthday, Ashwathi! Thank you for filling every ordinary day with warmth, laughter, and the kind of magic that makes everything feel lighter. I hope this year brings you everything you've been dreaming of—and I can't wait to hang a hundred more photos on this wall with you.
-        </p>
-        <p class="note-sign" contenteditable="true" spellcheck="false">— Always yours ♡</p>
+    <!-- PAGE 3: Scrapbook Wall -->
+    <section class="page" data-page="2" aria-label="Scrapbook Wall">
+      <div class="page-inner">
+        <div class="section-heading">
+          <h2>Scrapbook Wall</h2>
+          <p>Taped up with pink washi tape & love</p>
+        </div>
+
+        <div class="scrapbook-mobile">
+          <figure class="taped-frame featured" data-slot="wall-2">
+            <span class="bow" aria-hidden="true">🎀</span>
+            <div class="photo-slot wide" role="button" tabindex="0" aria-label="Add or replace featured photo">
+              <img alt="Featured memory" hidden />
+              <div class="placeholder">
+                <span class="icon">💖</span>
+                <span>Hang your favorite photo</span>
+              </div>
+              <button class="replace-btn" type="button" title="Change photo">✎</button>
+            </div>
+            <figcaption class="caption" contenteditable="true" spellcheck="false">My favorite person ♡</figcaption>
+          </figure>
+
+          <div class="pair-grid compact-gap">
+            <figure class="taped-frame" data-slot="wall-1">
+              <span class="tape tape-top-left" aria-hidden="true"></span>
+              <span class="tape tape-top-right" aria-hidden="true"></span>
+              <div class="photo-slot" role="button" tabindex="0" aria-label="Add or replace scrapbook photo 1">
+                <img alt="Scrapbook memory 1" hidden />
+                <div class="placeholder">
+                  <span class="icon">🌷</span>
+                  <span>Hang photo</span>
+                </div>
+                <button class="replace-btn" type="button" title="Change photo">✎</button>
+              </div>
+              <figcaption class="caption" contenteditable="true" spellcheck="false">Always in my heart</figcaption>
+            </figure>
+
+            <figure class="taped-frame" data-slot="wall-3">
+              <span class="tape tape-center" aria-hidden="true"></span>
+              <div class="photo-slot" role="button" tabindex="0" aria-label="Add or replace scrapbook photo 3">
+                <img alt="Scrapbook memory 3" hidden />
+                <div class="placeholder">
+                  <span class="icon">🍓</span>
+                  <span>Hang photo</span>
+                </div>
+                <button class="replace-btn" type="button" title="Change photo">✎</button>
+              </div>
+              <figcaption class="caption" contenteditable="true" spellcheck="false">Pure happiness</figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Section 4: Tiny Love Notes -->
-    <section class="section">
-      <div class="mini-notes">
-        <div class="sticky-note pink-1" contenteditable="true" spellcheck="false">
-          <span class="dot" aria-hidden="true"></span>
-          Your laugh is genuinely my favorite sound.
+    <!-- PAGE 4: Birthday Note -->
+    <section class="page" data-page="3" aria-label="Birthday Note">
+      <div class="page-inner">
+        <div class="note-card">
+          <span class="note-pin" aria-hidden="true">♥</span>
+          <p class="eyebrow">for you, today & always</p>
+          <h2>A Note For You</h2>
+          <p class="note-body" contenteditable="true" spellcheck="false">
+            Happy Birthday, Ashwathi! Thank you for filling every ordinary day with warmth, laughter, and the kind of magic that makes everything feel lighter. I hope this year brings you everything you've been dreaming of—and I can't wait to hang a hundred more photos on this wall with you.
+          </p>
+          <p class="note-sign" contenteditable="true" spellcheck="false">— Always yours ♡</p>
         </div>
-        <div class="sticky-note pink-2" contenteditable="true" spellcheck="false">
-          <span class="dot" aria-hidden="true"></span>
-          Thank you for always being so kind and bright.
+      </div>
+    </section>
+
+    <!-- PAGE 5: Little Love Notes & Finale -->
+    <section class="page" data-page="4" aria-label="Little Love Notes">
+      <div class="page-inner">
+        <div class="section-heading">
+          <h2>Little Love Notes</h2>
+          <p>Tap any note to edit it</p>
         </div>
-        <div class="sticky-note pink-3" contenteditable="true" spellcheck="false">
-          <span class="dot" aria-hidden="true"></span>
-          Here's to cake, wishes, and our best year yet!
+
+        <div class="mini-notes">
+          <div class="sticky-note pink-1" contenteditable="true" spellcheck="false">
+            <span class="dot" aria-hidden="true"></span>
+            Your laugh is genuinely my favorite sound.
+          </div>
+          <div class="sticky-note pink-2" contenteditable="true" spellcheck="false">
+            <span class="dot" aria-hidden="true"></span>
+            Thank you for always being so kind and bright.
+          </div>
+          <div class="sticky-note pink-3" contenteditable="true" spellcheck="false">
+            <span class="dot" aria-hidden="true"></span>
+            Here's to cake, wishes, and our best year yet!
+          </div>
+        </div>
+
+        <div class="finale-box">
+          <p class="finale-text">Happy Birthday, Ashwathi! <span class="heartbeat">💗</span></p>
+          <p class="finale-sub">Made with love in pink & white</p>
+          <button id="clear-btn" class="link-btn" type="button">Reset saved photos & notes</button>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <p>Made with love in pink & white ♡</p>
-    <button id="clear-btn" class="link-btn" type="button">Reset saved photos & notes</button>
-  </footer>
+  <!-- Fixed Bottom Page Navigation -->
+  <nav class="bottom-nav" aria-label="Page navigation">
+    <button id="prev-btn" class="nav-btn" type="button" aria-label="Previous page">‹</button>
+    <div class="dots" id="dots" role="tablist" aria-label="Pages">
+      <button class="dot-btn active" type="button" data-go="0" aria-label="Page 1"></button>
+      <button class="dot-btn" type="button" data-go="1" aria-label="Page 2"></button>
+      <button class="dot-btn" type="button" data-go="2" aria-label="Page 3"></button>
+      <button class="dot-btn" type="button" data-go="3" aria-label="Page 4"></button>
+      <button class="dot-btn" type="button" data-go="4" aria-label="Page 5"></button>
+    </div>
+    <button id="next-btn" class="nav-btn nav-primary" type="button" aria-label="Next page">›</button>
+  </nav>
 
-  <!-- Hidden file input used when clicking a photo slot -->
+  <!-- Hidden file input -->
   <input id="photo-input" type="file" accept="image/*" hidden />
 
   <!-- Simple Lightbox -->

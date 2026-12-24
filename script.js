@@ -1,5 +1,12 @@
 const STORAGE_KEY = "ashwathi_bday_gallery_v1";
 
+const pages = Array.from(document.querySelectorAll(".page"));
+const dotBtns = Array.from(document.querySelectorAll(".dot-btn"));
+const progressSegs = Array.from(document.querySelectorAll(".top-progress .seg"));
+const prevBtn = document.getElementById("prev-btn");
+const nextBtn = document.getElementById("next-btn");
+const nextTriggers = document.querySelectorAll(".next-trigger");
+
 const photoInput = document.getElementById("photo-input");
 const clearBtn = document.getElementById("clear-btn");
 const confettiLayer = document.getElementById("confetti-layer");
@@ -9,8 +16,109 @@ const lightboxImg = document.getElementById("lightbox-img");
 const lightboxCaption = document.getElementById("lightbox-caption");
 const lightboxClose = document.getElementById("lightbox-close");
 
+let currentPage = 0;
 let activeSlotId = null;
 
+/* ===== Page-by-Page Navigation ===== */
+function goToPage(targetIndex) {
+  if (targetIndex < 0 || targetIndex >= pages.length || targetIndex === currentPage) {
+    return;
+  }
+
+  const direction = targetIndex > currentPage ? "left" : "right";
+  const outgoing = pages[currentPage];
+  const incoming = pages[targetIndex];
+
+  outgoing.classList.remove("active", "exit-left", "exit-right");
+  outgoing.classList.add(direction === "left" ? "exit-left" : "exit-right");
+
+  incoming.classList.remove("exit-left", "exit-right");
+  incoming.style.transform = direction === "left" ? "translateX(48px) scale(0.95)" : "translateX(-48px) scale(0.95)";
+  void incoming.offsetWidth; // Force reflow for smooth directional slide
+  incoming.style.transform = "";
+  incoming.classList.add("active");
+
+  currentPage = targetIndex;
+  updateNavUI();
+  celebratePageTurn();
+}
+
+function updateNavUI() {
+  prevBtn.disabled = currentPage === 0;
+  nextBtn.innerHTML = currentPage === pages.length - 1 ? "↺" : "›";
+  nextBtn.setAttribute(
+    "aria-label",
+    currentPage === pages.length - 1 ? "Replay from start" : "Next page"
+  );
+
+  dotBtns.forEach((dot, idx) => {
+    dot.classList.toggle("active", idx === currentPage);
+  });
+
+  progressSegs.forEach((seg, idx) => {
+    seg.classList.toggle("active", idx === currentPage);
+    seg.classList.toggle("done", idx < currentPage);
+  });
+}
+
+prevBtn.addEventListener("click", () => goToPage(currentPage - 1));
+nextBtn.addEventListener("click", () => {
+  if (currentPage === pages.length - 1) {
+    goToPage(0);
+  } else {
+    goToPage(currentPage + 1);
+  }
+});
+
+nextTriggers.forEach((btn) => {
+  btn.addEventListener("click", () => goToPage(currentPage + 1));
+});
+
+dotBtns.forEach((btn) => {
+  btn.addEventListener("click", () => goToPage(Number(btn.dataset.go)));
+});
+
+progressSegs.forEach((seg) => {
+  seg.addEventListener("click", () => goToPage(Number(seg.dataset.go)));
+});
+
+// Keyboard navigation
+document.addEventListener("keydown", (e) => {
+  if (!lightbox.hidden) {
+    if (e.key === "Escape") closeLightbox();
+    return;
+  }
+  const tag = document.activeElement;
+  if (tag && tag.isContentEditable) return;
+
+  if (e.key === "ArrowRight") goToPage(currentPage + 1);
+  if (e.key === "ArrowLeft") goToPage(currentPage - 1);
+});
+
+// Mobile swipe left/right
+let touchStartX = 0;
+let touchStartY = 0;
+
+document.addEventListener("touchstart", (e) => {
+  if (!lightbox.hidden) return;
+  touchStartX = e.changedTouches[0].clientX;
+  touchStartY = e.changedTouches[0].clientY;
+}, { passive: true });
+
+document.addEventListener("touchend", (e) => {
+  if (!lightbox.hidden) return;
+  if (document.activeElement && document.activeElement.isContentEditable) return;
+
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+
+  if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+    if (dx < 0) goToPage(currentPage + 1);
+    else goToPage(currentPage - 1);
+  }
+}, { passive: true });
+
+/* ===== Save / Restore Photos & Notes ===== */
 function loadState() {
   try {
     return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
@@ -23,7 +131,7 @@ function saveState(state) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch {
-    // Ignore storage quota errors cleanly
+    // Ignore storage quota errors
   }
 }
 
@@ -76,7 +184,6 @@ function restoreAll() {
   }
 }
 
-// Photo upload & lightbox handlers
 document.querySelectorAll("[data-slot]").forEach((frame) => {
   const id = frame.dataset.slot;
   const slot = frame.querySelector(".photo-slot");
@@ -144,19 +251,15 @@ photoInput.addEventListener("change", () => {
   reader.readAsDataURL(file);
 });
 
-// Save editable notes
-const noteBody = document.querySelector(".note-body");
-const noteSign = document.querySelector(".note-sign");
-
-noteBody.addEventListener("input", () => {
+document.querySelector(".note-body").addEventListener("input", (e) => {
   const state = loadState();
-  state.noteBody = noteBody.textContent;
+  state.noteBody = e.target.textContent;
   saveState(state);
 });
 
-noteSign.addEventListener("input", () => {
+document.querySelector(".note-sign").addEventListener("input", (e) => {
   const state = loadState();
-  state.noteSign = noteSign.textContent;
+  state.noteSign = e.target.textContent;
   saveState(state);
 });
 
@@ -170,7 +273,7 @@ document.querySelectorAll(".sticky-note").forEach((el) => {
   });
 });
 
-// Lightbox close
+/* ===== Lightbox ===== */
 function closeLightbox() {
   lightbox.hidden = true;
   lightboxImg.removeAttribute("src");
@@ -180,11 +283,8 @@ lightboxClose.addEventListener("click", closeLightbox);
 lightbox.addEventListener("click", (e) => {
   if (e.target === lightbox) closeLightbox();
 });
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
-});
 
-// Continuous flower shower + rising love hearts in a timed series
+/* ===== Continuous Love & Flower Motion ===== */
 const flowerSymbols = ["🌸", "🌷", "🌺", "💮", "❀", "✿", "🩷", "💗"];
 const heartSymbols = ["♡", "♥", "💕", "💗", "💖", "🩷"];
 let flowerIndex = 0;
@@ -195,9 +295,9 @@ function spawnFlower(symbol, delay = 0) {
   el.className = "confetti-piece";
   el.textContent = symbol;
 
-  const size = 15 + Math.random() * 14;
-  const duration = 5.5 + Math.random() * 4;
-  const sway = (Math.random() > 0.5 ? 1 : -1) * (24 + Math.random() * 52);
+  const size = 14 + Math.random() * 14;
+  const duration = 5.2 + Math.random() * 4;
+  const sway = (Math.random() > 0.5 ? 1 : -1) * (20 + Math.random() * 48);
 
   el.style.left = `${Math.random() * 100}vw`;
   el.style.fontSize = `${size}px`;
@@ -214,9 +314,9 @@ function spawnRisingHeart(symbol, delay = 0) {
   el.className = "rising-heart";
   el.textContent = symbol;
 
-  const size = 13 + Math.random() * 15;
-  const duration = 6.5 + Math.random() * 4.5;
-  const sway = (Math.random() > 0.5 ? 1 : -1) * (18 + Math.random() * 42);
+  const size = 13 + Math.random() * 14;
+  const duration = 6 + Math.random() * 4;
+  const sway = (Math.random() > 0.5 ? 1 : -1) * (16 + Math.random() * 38);
 
   el.style.left = `${Math.random() * 100}vw`;
   el.style.fontSize = `${size}px`;
@@ -239,51 +339,45 @@ function spawnSparkleHeart(x, y) {
   el.addEventListener("animationend", () => el.remove());
 }
 
+function celebratePageTurn() {
+  for (let i = 0; i < 4; i++) {
+    spawnFlower(flowerSymbols[(flowerIndex + i) % flowerSymbols.length], i * 0.08);
+  }
+  flowerIndex += 4;
+}
+
 function startLoveMotion() {
-  // Initial staggered waves so the page feels alive immediately
   for (let i = 0; i < 8; i++) {
-    spawnFlower(flowerSymbols[flowerIndex % flowerSymbols.length], i * 0.35);
+    spawnFlower(flowerSymbols[flowerIndex % flowerSymbols.length], i * 0.3);
     flowerIndex++;
   }
   for (let i = 0; i < 6; i++) {
-    spawnRisingHeart(heartSymbols[heartIndex % heartSymbols.length], i * 0.55);
+    spawnRisingHeart(heartSymbols[heartIndex % heartSymbols.length], i * 0.45);
     heartIndex++;
   }
 
-  // Continuous falling flowers every 550ms
   setInterval(() => {
     if (document.hidden) return;
     spawnFlower(flowerSymbols[flowerIndex % flowerSymbols.length]);
     flowerIndex++;
-  }, 550);
+  }, 520);
 
-  // Continuous rising love hearts every 900ms
   setInterval(() => {
     if (document.hidden) return;
     spawnRisingHeart(heartSymbols[heartIndex % heartSymbols.length]);
     heartIndex++;
-  }, 900);
-
-  // Subtle floating hearts trail when moving cursor / tapping anywhere
-  let lastSparkle = 0;
-  document.addEventListener("pointermove", (e) => {
-    const now = Date.now();
-    if (now - lastSparkle < 140) return;
-    lastSparkle = now;
-    spawnSparkleHeart(e.clientX, e.clientY);
-  });
+  }, 850);
 
   document.addEventListener("pointerdown", (e) => {
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < 5; i++) {
       spawnSparkleHeart(
-        e.clientX + (Math.random() - 0.5) * 28,
-        e.clientY + (Math.random() - 0.5) * 20
+        e.clientX + (Math.random() - 0.5) * 30,
+        e.clientY + (Math.random() - 0.5) * 24
       );
     }
   });
 }
 
-// Reset button
 clearBtn.addEventListener("click", () => {
   if (!confirm("Reset all uploaded photos and edited notes?")) return;
   localStorage.removeItem(STORAGE_KEY);
@@ -291,4 +385,5 @@ clearBtn.addEventListener("click", () => {
 });
 
 restoreAll();
+updateNavUI();
 startLoveMotion();
