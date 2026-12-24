@@ -168,10 +168,12 @@ function restoreAll() {
   });
 
   if (state.noteBody !== undefined) {
-    document.querySelector(".note-body").textContent = state.noteBody;
+    const nb = document.querySelector(".note-body");
+    if (nb) nb.textContent = state.noteBody;
   }
   if (state.noteSign !== undefined) {
-    document.querySelector(".note-sign").textContent = state.noteSign;
+    const ns = document.querySelector(".note-sign");
+    if (ns) ns.textContent = state.noteSign;
   }
   if (Array.isArray(state.stickyNotes)) {
     document.querySelectorAll(".sticky-note").forEach((el, idx) => {
@@ -251,16 +253,56 @@ photoInput.addEventListener("change", () => {
   reader.readAsDataURL(file);
 });
 
-document.querySelector(".note-body").addEventListener("input", (e) => {
-  const state = loadState();
-  state.noteBody = e.target.textContent;
-  saveState(state);
-});
+const noteBodyEl = document.querySelector(".note-body");
+if (noteBodyEl) {
+  noteBodyEl.addEventListener("input", (e) => {
+    const state = loadState();
+    state.noteBody = e.target.textContent;
+    saveState(state);
+  });
+}
 
-document.querySelector(".note-sign").addEventListener("input", (e) => {
-  const state = loadState();
-  state.noteSign = e.target.textContent;
-  saveState(state);
+const noteSignEl = document.querySelector(".note-sign");
+if (noteSignEl) {
+  noteSignEl.addEventListener("input", (e) => {
+    const state = loadState();
+    state.noteSign = e.target.textContent;
+    saveState(state);
+  });
+}
+
+/* ===== Yes / No Romantic Questions ===== */
+document.querySelectorAll(".question-card").forEach((card) => {
+  const yesBtn = card.querySelector(".yes-btn");
+  const noBtn = card.querySelector(".no-btn");
+  const replyEl = card.querySelector(".yn-reply");
+  let dodgeCount = 0;
+
+  if (yesBtn) {
+    yesBtn.addEventListener("click", () => {
+      replyEl.textContent = yesBtn.dataset.reply || "Yay! ♡";
+      if (noBtn) noBtn.style.transform = "";
+      for (let i = 0; i < 12; i++) {
+        spawnFlower(flowerSymbols[(flowerIndex + i) % flowerSymbols.length], i * 0.05);
+      }
+      flowerIndex += 12;
+
+      setTimeout(() => {
+        if (currentPage < pages.length - 1) goToPage(currentPage + 1);
+      }, 950);
+    });
+  }
+
+  if (noBtn) {
+    noBtn.addEventListener("click", () => {
+      dodgeCount++;
+      const dx = (Math.random() > 0.5 ? 1 : -1) * (18 + Math.random() * 28);
+      const dy = (Math.random() - 0.5) * 20;
+      const scale = Math.max(0.75, 1 - dodgeCount * 0.06);
+      noBtn.style.transform = `translate(${dx}px, ${dy}px) scale(${scale})`;
+      replyEl.textContent = noBtn.dataset.tease || "Try again ♡";
+    });
+  }
 });
 
 document.querySelectorAll(".sticky-note").forEach((el) => {
