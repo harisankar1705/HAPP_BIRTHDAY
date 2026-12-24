@@ -50,19 +50,31 @@ body {
 
 .confetti-piece {
   position: fixed;
-  top: -24px;
+  top: -32px;
   font-size: 18px;
   animation: fall linear forwards;
   user-select: none;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 2px 4px rgba(214, 85, 125, 0.18));
 }
 
 @keyframes fall {
   0% {
-    transform: translateY(-10px) rotate(0deg);
-    opacity: 1;
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.92;
+  }
+  50% {
+    transform: translate3d(var(--sway, 30px), 52vh, 0) rotate(180deg);
+    opacity: 0.88;
+  }
+  90% {
+    opacity: 0.7;
   }
   100% {
-    transform: translateY(105vh) rotate(360deg);
+    transform: translate3d(calc(var(--sway, 30px) * -0.6), 108vh, 0) rotate(360deg);
     opacity: 0;
   }
 }
