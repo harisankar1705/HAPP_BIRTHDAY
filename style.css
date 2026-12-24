@@ -1,0 +1,631 @@
+/* ===== Pink & White Birthday Theme ===== */
+:root {
+  --pink-50: #fff5f8;
+  --pink-100: #ffe6ee;
+  --pink-200: #ffccd9;
+  --pink-300: #f6a6be;
+  --pink-400: #e87a9c;
+  --pink-500: #d6557d;
+  --rose-text: #5b3341;
+  --muted-text: #8c5c6c;
+  --white: #ffffff;
+  --cream: #fffdfd;
+  --tape: rgba(255, 198, 214, 0.72);
+  --shadow-soft: 0 12px 30px rgba(214, 85, 125, 0.12);
+  --shadow-frame: 0 10px 22px rgba(125, 58, 80, 0.13);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Quicksand", system-ui, -apple-system, sans-serif;
+  color: var(--rose-text);
+  min-height: 100vh;
+  background-color: var(--pink-50);
+  background-image:
+    radial-gradient(circle at 20px 20px, rgba(255, 255, 255, 0.85) 2.5px, transparent 2.8px),
+    radial-gradient(circle at 60px 60px, rgba(255, 204, 217, 0.45) 2px, transparent 2.4px),
+    linear-gradient(180deg, #ffffff 0%, #fff0f5 38%, #ffffff 70%, #ffeef4 100%);
+  background-size: 80px 80px, 80px 80px, 100% 100%;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* Confetti Layer */
+#confetti-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: fixed;
+  top: -24px;
+  font-size: 18px;
+  animation: fall linear forwards;
+  user-select: none;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-10px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(105vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Hero */
+.hero {
+  padding: 56px 20px 28px;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-card {
+  width: 100%;
+  max-width: 760px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px dashed var(--pink-200);
+  border-radius: 28px;
+  padding: 46px 28px 40px;
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(4px);
+}
+
+.eyebrow {
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pink-400);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.hero h1 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2.3rem, 6vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--rose-text);
+}
+
+.hero h1 span {
+  font-style: italic;
+  color: var(--pink-500);
+}
+
+.subtitle {
+  max-width: 520px;
+  margin: 18px auto 28px;
+  color: var(--muted-text);
+  font-size: 1rem;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-secondary {
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 12px 22px;
+  border-radius: 999px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--pink-400), var(--pink-500));
+  color: var(--white);
+  border: none;
+  box-shadow: 0 8px 18px rgba(214, 85, 125, 0.28);
+}
+
+.btn-secondary {
+  background: var(--white);
+  color: var(--pink-500);
+  border: 2px solid var(--pink-200);
+}
+
+.btn-primary:hover,
+.btn-secondary:hover {
+  transform: translateY(-2px);
+}
+
+/* Sections */
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px 60px;
+}
+
+.section {
+  margin-top: 64px;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.section-heading h2 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  color: var(--pink-500);
+}
+
+.section-heading p {
+  color: var(--muted-text);
+  font-size: 0.98rem;
+  margin-top: 4px;
+}
+
+/* ===== Clothesline Polaroids ===== */
+.string-line-wrap {
+  position: relative;
+  padding-top: 26px;
+}
+
+.string-svg {
+  position: absolute;
+  top: 0;
+  left: -20px;
+  width: calc(100% + 40px);
+  height: 70px;
+  pointer-events: none;
+}
+
+.clothesline-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 32px 26px;
+  align-items: start;
+  padding: 8px 8px 0;
+}
+
+.hanging-frame {
+  position: relative;
+  background: var(--white);
+  padding: 12px 12px 18px;
+  border-radius: 8px;
+  box-shadow: var(--shadow-frame);
+  border: 1px solid #fbe4ec;
+  transform-origin: top center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hanging-frame:hover {
+  transform: rotate(0deg) translateY(-4px) scale(1.02);
+  box-shadow: 0 18px 34px rgba(185, 76, 112, 0.18);
+  z-index: 4;
+}
+
+.drop-low {
+  margin-top: 18px;
+}
+
+.drop-mid {
+  margin-top: 10px;
+}
+
+/* Cute pink clothespin */
+.clip {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 30px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #ffbdd0 0%, #e989a7 100%);
+  border: 1px solid #d97293;
+  box-shadow: 0 3px 6px rgba(130, 50, 75, 0.18);
+  z-index: 3;
+}
+
+.clip::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 2px;
+  right: 2px;
+  height: 3px;
+  border-radius: 2px;
+  background: #fff5f8;
+}
+
+/* Tilt helpers */
+.tilt-left { transform: rotate(-3.5deg); }
+.tilt-right { transform: rotate(3deg); }
+.tilt-slight-left { transform: rotate(-2deg); }
+.tilt-right-sm { transform: rotate(2.5deg); }
+.tilt-left-sm { transform: rotate(-2.5deg); }
+.tilt-slight-right { transform: rotate(1.6deg); }
+
+/* Shared photo slot */
+.photo-slot {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 4.2;
+  background: linear-gradient(135deg, #fff5f8, #ffe8ef);
+  border: 2px dashed var(--pink-200);
+  border-radius: 5px;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.photo-slot.portrait {
+  aspect-ratio: 4 / 5;
+}
+
+.photo-slot.square {
+  aspect-ratio: 1 / 1;
+}
+
+.photo-slot:hover,
+.photo-slot:focus-visible {
+  border-color: var(--pink-400);
+  outline: none;
+}
+
+.photo-slot.has-photo {
+  border-style: solid;
+  border-color: transparent;
+}
+
+.photo-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--pink-400);
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-align: center;
+  padding: 12px;
+}
+
+.placeholder .icon {
+  font-size: 1.7rem;
+}
+
+.replace-btn {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--pink-500);
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.photo-slot.has-photo:hover .replace-btn,
+.photo-slot.has-photo:focus-within .replace-btn {
+  opacity: 1;
+}
+
+.replace-btn:hover {
+  transform: scale(1.08);
+}
+
+.caption {
+  font-family: "Caveat", cursive;
+  font-size: 1.38rem;
+  text-align: center;
+  color: var(--rose-text);
+  margin-top: 12px;
+  min-height: 1.6em;
+  outline: none;
+  border-radius: 6px;
+  padding: 2px 6px;
+}
+
+.caption:focus {
+  background: var(--pink-50);
+  box-shadow: inset 0 0 0 1px var(--pink-200);
+}
+
+/* ===== Scrapbook Wall ===== */
+.scrapbook-board {
+  background: rgba(255, 255, 255, 0.72);
+  border: 2px solid var(--pink-100);
+  border-radius: 28px;
+  padding: 48px 28px;
+  box-shadow: var(--shadow-soft);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 36px;
+  align-items: center;
+}
+
+.taped-frame {
+  position: relative;
+  background: var(--white);
+  padding: 12px 12px 18px;
+  border-radius: 10px;
+  border: 1px solid #fae1ea;
+  box-shadow: var(--shadow-frame);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.taped-frame.featured {
+  padding: 14px 14px 20px;
+  border: 2px solid var(--pink-200);
+}
+
+.taped-frame:hover {
+  transform: rotate(0deg) translateY(-4px) scale(1.02);
+  z-index: 4;
+}
+
+/* Washi tape strips */
+.tape {
+  position: absolute;
+  height: 22px;
+  background: var(--tape);
+  border-left: 1px dashed rgba(214, 85, 125, 0.25);
+  border-right: 1px dashed rgba(214, 85, 125, 0.25);
+  box-shadow: 0 2px 5px rgba(150, 70, 95, 0.12);
+  z-index: 3;
+}
+
+.tape-top-left {
+  width: 68px;
+  top: -8px;
+  left: -14px;
+  transform: rotate(-28deg);
+}
+
+.tape-top-right {
+  width: 68px;
+  top: -8px;
+  right: -14px;
+  transform: rotate(28deg);
+}
+
+.tape-center {
+  width: 82px;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+}
+
+.bow {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.9rem;
+  z-index: 3;
+  filter: drop-shadow(0 3px 4px rgba(180, 70, 105, 0.2));
+}
+
+/* ===== Birthday Note ===== */
+.note-card {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--white);
+  border: 2px dashed var(--pink-200);
+  border-radius: 24px;
+  padding: 40px 34px 34px;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+
+.note-pin {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--pink-400);
+  color: var(--white);
+  display: grid;
+  place-items: center;
+  font-size: 1.05rem;
+  box-shadow: 0 4px 12px rgba(214, 85, 125, 0.35);
+}
+
+.note-card h2 {
+  font-family: "Playfair Display", Georgia, serif;
+  color: var(--pink-500);
+  font-size: 1.9rem;
+  margin-bottom: 14px;
+}
+
+.note-body {
+  font-size: 1.05rem;
+  color: var(--rose-text);
+  outline: none;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.note-sign {
+  font-family: "Caveat", cursive;
+  font-size: 1.7rem;
+  color: var(--pink-500);
+  margin-top: 18px;
+  outline: none;
+}
+
+.note-body:focus,
+.note-sign:focus,
+.sticky-note:focus {
+  background: var(--pink-50);
+  box-shadow: inset 0 0 0 1px var(--pink-200);
+}
+
+/* ===== Mini Sticky Notes ===== */
+.mini-notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.sticky-note {
+  position: relative;
+  padding: 28px 20px 22px;
+  border-radius: 14px;
+  font-family: "Caveat", cursive;
+  font-size: 1.45rem;
+  line-height: 1.25;
+  text-align: center;
+  box-shadow: var(--shadow-frame);
+  outline: none;
+  transition: transform 0.25s ease;
+}
+
+.sticky-note:hover {
+  transform: rotate(0deg) translateY(-3px);
+}
+
+.sticky-note .dot {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(214, 85, 125, 0.55);
+}
+
+.pink-1 { background: #ffeaf1; transform: rotate(-2deg); }
+.pink-2 { background: #ffffff; border: 1px solid var(--pink-100); transform: rotate(1.5deg); }
+.pink-3 { background: #fff0f5; transform: rotate(-1.2deg); }
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 24px 20px 44px;
+  color: var(--muted-text);
+  font-size: 0.92rem;
+}
+
+.link-btn {
+  margin-top: 8px;
+  background: none;
+  border: none;
+  color: var(--pink-400);
+  font-family: inherit;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.link-btn:hover {
+  color: var(--pink-500);
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(65, 30, 44, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 200;
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox img {
+  max-width: min(92vw, 760px);
+  max-height: 76vh;
+  border-radius: 10px;
+  border: 10px solid var(--white);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  background: var(--white);
+}
+
+#lightbox-caption {
+  font-family: "Caveat", cursive;
+  font-size: 1.7rem;
+  color: var(--white);
+  margin-top: 12px;
+  text-align: center;
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 18px;
+  right: 22px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: var(--white);
+  color: var(--pink-500);
+  font-size: 1.7rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* Mobile tweaks */
+@media (max-width: 640px) {
+  .hero {
+    padding-top: 32px;
+  }
+  .hero-card {
+    padding: 34px 20px;
+  }
+  .drop-low,
+  .drop-mid {
+    margin-top: 0;
+  }
+  .scrapbook-board {
+    padding: 36px 20px;
+  }
+}
